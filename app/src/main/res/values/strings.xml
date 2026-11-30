@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Jonli Fon</string>
+    <string name="live_wallpaper_description">300 ta haqiqiy manzara jonli, animatsiyali va statik fon rasmlar hamda bosish animatsiyalari</string>
+    <string name="tab_gallery">Fonlar (300)</string>
+    <string name="tab_desktop">Jonli Ekran</string>
+    <string name="tab_win7">Win7 .EXE</string>
+    <string name="cat_all">Barchasi (300)</string>
+    <string name="cat_live">Jonli Fon (100)</string>
+    <string name="cat_static">Fon Rasm (100)</string>
+    <string name="cat_animated">Animatsiya (100)</string>
+    <string name="cat_snowy">Qorli Fonlar</string>
+    <string name="cat_favorites">Sevimlilar</string>
+    <string name="search_hint">300 ta fon ichidan qidirish…</string>
+    <string name="apply_static_wallpaper">Oddiy fon qilib qo\'yish</string>
+    <string name="apply_live_wallpaper">Jonli fon qilib qo\'yish</string>
+    <string name="wallpaper_applied_toast">Fon rasmi muvaffaqiyatli o\'rnatildi!</string>
+    <string name="wallpaper_apply_error">Fon o\'rnatishda xatolik yuz berdi</string>
+    <string name="click_effect_label">Bosish animatsiyasi</string>
+</resources>

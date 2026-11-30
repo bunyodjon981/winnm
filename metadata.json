@@ -1,0 +1,6 @@
+{
+  "name": "Jonli Fon",
+  "description": "300 ta haqiqiy manzarali jonli, animatsiyali va statik fon rasmlar, tabiiy atmosfera va sichqoncha/bosish animatsiyalari hamda Windows 7 32-bit .EXE loyihasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

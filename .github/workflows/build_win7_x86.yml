@@ -1,0 +1,55 @@
+name: Build Windows 7 32-bit EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-win7-x86:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 32-bit toolchain and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64 python3-pil
+
+      - name: Download 300 real scenic landscape wallpapers
+        run: |
+          python3 windows_app/fetch_wallpapers.py
+          ls -lh windows_app/wallpapers | head -n 15
+          ls windows_app/wallpapers | wc -l
+
+      - name: Compile native Windows 7 32-bit (x86) EXE with 300 real photos embedded
+        run: |
+          mkdir -p dist
+          i686-w64-mingw32-windres -I windows_app windows_app/app.rc -O coff -o windows_app/resource.o
+          i686-w64-mingw32-g++ -m32 -mwindows -municode -O2 \
+            -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -DUNICODE -D_UNICODE \
+            -static -static-libgcc -static-libstdc++ \
+            windows_app/Main.cpp \
+            windows_app/WallpaperEngine.cpp \
+            windows_app/resource.o \
+            -o dist/JonliFon_Win7_32bit.exe \
+            -lgdiplus -lcomctl32 -lshell32 -lole32 -luuid -ladvapi32 -luser32 -lgdi32 -lmsimg32
+
+      - name: Verify 32-bit PE header and Windows 7 DLL imports
+        run: |
+          ls -lh dist/JonliFon_Win7_32bit.exe
+          file dist/JonliFon_Win7_32bit.exe
+          i686-w64-mingw32-objdump -p dist/JonliFon_Win7_32bit.exe | grep "DLL Name"
+          if i686-w64-mingw32-objdump -p dist/JonliFon_Win7_32bit.exe | grep -qiE "mscoree|libgcc|libstdc|winpthread|api-ms-win"; then
+            echo "ERROR: Unexpected external or non-Win7 runtime DLL detected!"
+            exit 1
+          fi
+
+      - name: Upload JonliFon_Win7_32bit.exe Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JonliFon-Win7-32bit-EXE
+          path: dist/JonliFon_Win7_32bit.exe
+          if-no-files-found: error
